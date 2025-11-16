@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Data Visualizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        h1 {
+            font-size: 28px;
+        }
+        form {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Stock Data Visualizer</h1>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Stock Symbol:</label>
+        <select name="symbol" required>
+            {% for sym in symbols %}
+                <option value="{{ sym }}">{{ sym }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Chart Type:</label>
+        <select name="chart_type">
+            <option value="line">Line</option>
+            <option value="bar">Bar</option>
+        </select><br><br>
+
+        <label>Time Series:</label>
+        <select name="time_option">
+            <option value="intraday">1. Intraday</option>
+            <option value="daily">2. Daily</option>
+            <option value="weekly">3. Weekly</option>
+            <option value="monthly">4. Monthly</option>
+        </select><br><br>
+
+        <label>Start Date:</label>
+        <input type="date" name="start_date" required><br><br>
+
+        <label>End Date:</label>
+        <input type="date" name="end_date" required><br><br>
+
+        <button type="submit">Generate Chart</button>
+    </form>
+
+    {% if chart_html %}
+        <div>{{ chart_html|safe }}</div>
+    {% endif %}
+</body>
+</html>
